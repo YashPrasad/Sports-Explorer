@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Explorer - Football Teams</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="light-theme">
+    <div class="app-container">
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">
+                    <span class="logo-icon">⚽</span>
+                    Football Explorer
+                </h1>
+                <p class="subtitle">Premier League Teams</p>
+            </div>
+            <div class="header-right">
+                <button id="themeToggle" class="theme-toggle" title="Toggle Dark Mode">
+                    <span class="sun">☀️</span>
+                    <span class="moon">🌙</span>
+                </button>
+                <div class="stats">
+                    <span id="totalTeams" class="stat">0 teams</span>
+                    <span id="favouritesCount" class="stat">⭐ 0</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search teams..." autocomplete="off">
+                <div id="searchSpinner" class="spinner hidden"></div>
+            </div>
+            <div class="control-group">
+                <select id="countryFilter">
+                    <option value="">All Countries</option>
+                </select>
+                <select id="sortSelect">
+                    <option value="name">A → Z</option>
+                    <option value="year">Year Founded</option>
+                </select>
+                <button id="clearFilters" class="btn-secondary">Clear</button>
+            </div>
+        </section>
+
+
+        <div class="results-info">
+            <span id="resultsCount">Loading teams...</span>
+            <button id="showFavourites" class="btn-link">⭐ Show Favourites Only</button>
+        </div>
+
+
+        <main id="teamsGrid" class="teams-grid">
+
+        </main>
+
+
+        <aside id="favouritesPanel" class="favourites-panel hidden">
+            <div class="panel-header">
+                <h2>⭐ Your Favourites</h2>
+                <button id="closeFavourites" class="btn-close">&times;</button>
+            </div>
+            <div id="favouritesList"></div>
+        </aside>
+
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
